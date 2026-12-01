@@ -7,7 +7,7 @@ edition = "2024"
 aws-creds = "0.40"
 bytes = "1"
 phf = { version = "0.14", default-features = false, features = ["macros"] }
-rust-s3 = { version = "0.38.0", default-features = false, features = ["blocking", "sync"] }
+rust-s3 = { version = "0.39.0", default-features = false, features = ["blocking", "sync"] }
 strum_macros = "0.28"
 tracing = "0.1"
 url = "2"
