@@ -135,6 +135,7 @@ impl Read for S3IO {
             .into_bytes();
         self.stats.s3_reads += 1;
         self.stats.s3_bytes_read += bytes.len() as u64;
+        #[allow(clippy::cast_possible_truncation)]
         let buflen = std::cmp::min(buf.len(), requested_read_size as usize);
         buf[..buflen].copy_from_slice(&bytes[..buflen]);
         self.pos += requested_read_size;
