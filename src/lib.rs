@@ -109,11 +109,17 @@ impl Read for S3IO {
                     .map_err(|e| std::io::Error::other(format!("Failed to calculate cache start: {e}")))?;
                 let cache_end = usize::try_from(end - cache_range.start)
                     .map_err(|e| std::io::Error::other(format!("Failed to calculate cache end: {e}")))?;
-                let bytes = &cache_range.bytes[cache_start..cache_end];
+                tracing::trace!("S3IO::read - Cache start: {cache_start}, Cache end: {cache_end}");
+                let bytes = &cache_range.bytes[cache_start..=cache_end];
                 buf[..bytes.len()].copy_from_slice(bytes);
                 self.pos += bytes.len() as u64;
                 self.stats.cached_reads += 1;
                 self.stats.cached_bytes_read += bytes.len() as u64;
+                tracing::trace!(
+                    "S3IO::read - Read {} bytes from cache, pos is now {}",
+                    bytes.len(),
+                    self.pos
+                );
                 return Ok(bytes.len());
             }
         }
